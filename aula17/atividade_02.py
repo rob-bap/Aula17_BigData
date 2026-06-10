@@ -1,10 +1,17 @@
 from sqlalchemy import create_engine
 import pandas as pd 
 
-host = 'localhost'
-user = 'root'
-password = ''
-database = 'bd_vendas_atlas'
+# usando biblioteca .env para esconder variaveis de conexão de um código
+from dotenv import load_dotenv # importando "load_dotenv" para relizar a conexão com o arquivo ".env"
+import os # biblioteca que uiliza informações do sistema
+
+load_dotenv()
+
+# trocando variaveis de conexão para as que estão escritos no arquivo ".env", utilizando a biblioteca "dotenv"
+host = os.getenv('DB_HOST')
+user = os.getenv('DB_USER')
+password = os.getenv('DB_PASSWORD')
+database = os.getenv('DB_DATABASE')
 
 engine = create_engine (
     f'mysql+pymysql://{user}:{password}@{host}/{database}'
