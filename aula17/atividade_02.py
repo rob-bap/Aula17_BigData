@@ -5,17 +5,25 @@ import pandas as pd
 from dotenv import load_dotenv # importando "load_dotenv" para relizar a conexão com o arquivo ".env"
 import os # biblioteca que uiliza informações do sistema
 
+# load_dotenv()
+
+def conecta_banco():
+    # trocando variaveis de conexão para as que estão escritos no arquivo ".env", utilizando a biblioteca "dotenv"
+    host = os.getenv('DB_HOST')
+    user = os.getenv('DB_USER')
+    password = os.getenv('DB_PASSWORD')
+    database = os.getenv('DB_DATABASE')
+
+    engine = create_engine (
+        f'mysql+pymysql://{user}:{password}@{host}/{database}'
+    )
+
+    return engine
+    # fim da função
+
 load_dotenv()
 
-# trocando variaveis de conexão para as que estão escritos no arquivo ".env", utilizando a biblioteca "dotenv"
-host = os.getenv('DB_HOST')
-user = os.getenv('DB_USER')
-password = os.getenv('DB_PASSWORD')
-database = os.getenv('DB_DATABASE')
-
-engine = create_engine (
-    f'mysql+pymysql://{user}:{password}@{host}/{database}'
-)
+engine = conecta_banco()
 
 try:
     df_clientes = pd.read_sql('tb_clientes', engine)
